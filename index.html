@@ -6,6 +6,13 @@
     <meta name="theme-color" content="#0b0811" />
     <link
       rel="preload"
+      as="image"
+      fetchpriority="high"
+      imagesrcset="./stage-hero.webp 864w, ./motion/frosthorn/turn-0.webp 1440w"
+      imagesizes="min(111vw, 99svh)"
+    />
+    <link
+      rel="preload"
       as="font"
       href="./assets/anton-latin-400-normal-BN8C3kLj.woff2"
       type="font/woff2"
@@ -35,8 +42,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://heroivan.com/#artist","name":"HeroIvan","alternateName":"heroivaan","url":"https://heroivan.com/","image":"https://heroivan.com/profile.png","jobTitle":"Freelance Minecraft 3D modeler, texture artist and animator","sameAs":["https://www.youtube.com/@heroivan","https://x.com/heroivaan","https://www.instagram.com/heroivaan/","https://www.curseforge.com/members/heroivan/projects","https://discord.com/users/519420709634703399"]},{"@type":"WebSite","@id":"https://heroivan.com/#site","name":"HeroIvan","url":"https://heroivan.com/","creator":{"@id":"https://heroivan.com/#artist"},"inLanguage":"en"},{"@type":"ProfilePage","@id":"https://heroivan.com/#page","url":"https://heroivan.com/","name":"HeroIvan | Freelance Minecraft 3D Modeler & Animator","description":"Explore HeroIvan’s Minecraft mobs, bosses, armor and cosmetics. Hire a freelance Blockbench artist for custom 3D models, pixel textures and animation.","isPartOf":{"@id":"https://heroivan.com/#site"},"inLanguage":"en","mainEntity":{"@id":"https://heroivan.com/#artist"},"primaryImageOfPage":{"@type":"ImageObject","contentUrl":"https://heroivan.com/scenes/getaway.png"}}]}</script>
     <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png" />
     <link rel="apple-touch-icon" sizes="192x192" href="./favicon.png" />
-    <script type="module" crossorigin src="./assets/index-DqyBRBB3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CChRezSg.css">
+    <script type="module" crossorigin src="./assets/index-De3trVDt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bz2twQqD.css">
   <noscript><style>/* This style is inside noscript. The same headings, links and art stay usable without the player. */
 #stage,
 #menu,
@@ -154,6 +161,8 @@ footer .socials {
           fetchpriority="high"
           width="1440"
           height="1440"
+          srcset="stage-hero.webp 864w, motion/frosthorn/turn-0.webp 1440w"
+          sizes="min(111vw, 99svh)"
           src="./motion/frosthorn/turn-0.webp"
           alt=""
           draggable="false"
@@ -187,7 +196,7 @@ footer .socials {
       </nav>
       <div class="bio">
         <div class="artist">
-          <img width="54" height="54" src="./profile.png" alt="" />
+          <img loading="lazy" fetchpriority="low" width="54" height="54" src="./profile.png" alt="" />
           <div>
             <strong>HeroIvan</strong>
             <p class="discipline">Artist &amp; YouTuber</p>
@@ -268,7 +277,14 @@ footer .socials {
                 <button class="texture" aria-pressed="true">Texture</button>
               </div>
               <a class="story-link">Behind the model</a>
-              <a class="source-link" rel="noopener noreferrer" target="_blank">View post on X</a>
+              <a
+                class="source-link"
+                href="https://x.com/heroivaan"
+                rel="noopener noreferrer"
+                target="_blank"
+                hidden
+                >View post on X</a
+              >
             </div>
           </div>
         </div>
@@ -701,7 +717,7 @@ footer .socials {
         <div class="index-frame"><span hidden>Preview unavailable</span></div>
         <figcaption>
           <div><strong></strong><small></small></div>
-          <a target="_blank" rel="noopener noreferrer" hidden>View on X</a>
+          <a href="https://x.com/heroivaan" target="_blank" rel="noopener noreferrer" hidden>View on X</a>
           <button type="button" hidden>Unpin</button>
         </figcaption>
       </figure>
