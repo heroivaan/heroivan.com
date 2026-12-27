@@ -1,0 +1,66 @@
+name: HeroIvan portfolio
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.sync.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Compare HeroIvan uploads with the published page
+        id: sync
+        env:
+          PAGE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: node .github/channel/channel-refresh.mjs check
+      - uses: actions/checkout@v6
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          path: release
+          persist-credentials: false
+      - name: Stage only validated portfolio files and current video stills
+        if: steps.sync.outputs.publish == 'true'
+        run: node .github/channel/channel-refresh.mjs stage
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.sync.outputs.publish == 'true'
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+  deploy:
+    needs: prepare
+    if: needs.prepare.outputs.publish == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
