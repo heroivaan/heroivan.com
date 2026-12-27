@@ -34,6 +34,14 @@
   src: url('../../assets/anton-latin-400-normal-BN8C3kLj.woff2') format('woff2');
   font-display: swap;
 }
+/* Keep compact titles on one line while the condensed display font loads. */
+@font-face {
+  font-family: 'Compact fallback';
+  src:
+    local('Arial Bold'), local('Helvetica Bold'), local('Liberation Sans Bold'), local('Roboto Bold'),
+    local('Arial'), local('Roboto');
+  size-adjust: 58%;
+}
 @font-face {
   font-family: Geist;
   src: url('../../assets/geist-latin-wght-normal-BgDaEnEv.woff2') format('woff2');
@@ -545,6 +553,13 @@ footer a + a {
   .hire h1 {
     order: 1;
     font-size: min(15.8vw, 100px);
+  }
+  :is(.lava-leviathan, .frosthorn, .fennec, .hire) h1 {
+    font-family: Anton, 'Compact fallback', Impact, sans-serif;
+  }
+  .lava-leviathan h1 {
+    font-size: min(15.8vw, calc((100vw - var(--rail) * 2) / 5.55), 100px);
+    white-space: nowrap;
   }
   .hire h1 {
     margin-top: 0.32em;
