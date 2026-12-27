@@ -1,6 +1,6 @@
 // Pages routes only the portfolio documents here. Only the homepage accesses the channel cache.
-// Fill this only after heroivan.com has working DNS and HTTPS. Do not redirect preview subdomains.
-const productionPagesHost = ''
+// Redirect the stable Pages hostname. Keep deployment-specific previews accessible.
+const productionPagesHost = 'heroivan.pages.dev'
 const channel = 'UCeKaSelBHV14MsK1-nlOj4g'
 const playlists = { long: 'UULF' + channel.slice(2), short: 'UUSH' + channel.slice(2) }
 const empty = { long: [], short: [] }
