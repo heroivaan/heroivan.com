@@ -854,7 +854,7 @@ export function prepare(src) {
   const image = new Image()
   image.alt = ''
   image.draggable = false
-  image.decoding = 'sync'
+  image.decoding = 'async'
   const frame = { image, ready: false, retryAt: 0 }
   const fail = () => {
     frame.retryAt = performance.now() + 1500
